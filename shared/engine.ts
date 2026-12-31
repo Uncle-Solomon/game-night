@@ -918,6 +918,7 @@ export class Game {
       this.fx.dirty.add(p.id);
     }
     this.s.voided = true;
+    this.s.varShown = false;
     this.rankAll();
     return null;
   }

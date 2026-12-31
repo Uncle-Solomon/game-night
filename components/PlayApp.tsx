@@ -323,7 +323,8 @@ function QuestionScreen({ v, send, room, dark }: { v: PlayView; send: Send; room
   };
   const track = dark ? "bg-coal" : "bg-line";
   const soft = dark ? "text-mist" : "text-muted";
-  const clues = q.clues?.filter((_, i) => i === 0 || !open || now - (q.openedAt ?? now) > i * (q.time * 1000) / 5);
+  // Later clues hold their place before they appear, so the answers never move under your thumb.
+  const clueShown = (i: number) => i === 0 || (open && now - (q.openedAt ?? now) > (i * q.time * 1000) / 5);
 
   return (
     <>
@@ -339,7 +340,7 @@ function QuestionScreen({ v, send, room, dark }: { v: PlayView; send: Send; room
         {/* eslint-disable-next-line @next/next/no-img-element */}
         {q.type === "flag" && <img src={q.media} alt="A national flag" className="h-28 rounded-xl ring-1 ring-line" />}
         <h1 className={`title leading-snug ${q.question.length > 130 ? "text-lg" : "text-[21px]"} ${q.type === "emoji" || q.type === "flag" ? "mt-3" : ""}`}>{q.question}</h1>
-        {clues && <ol className={`mt-2 space-y-1 text-[17px] leading-snug ${soft}`}>{clues.map((c) => <li key={c}>{c}</li>)}</ol>}
+        {q.clues && <ol className={`mt-2 space-y-1 text-[17px] leading-snug ${soft}`}>{q.clues.map((c, i) => <li key={c} aria-hidden={!clueShown(i)} className={`transition-opacity duration-300 ${clueShown(i) ? "" : "opacity-0"}`}>{c}</li>)}</ol>}
       </div>
       {open ? (
         <div className="mt-5 grid min-h-72 flex-1 auto-rows-fr gap-2.5">

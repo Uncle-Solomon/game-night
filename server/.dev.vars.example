@@ -1,7 +1,7 @@
 # Copy to server/.dev.vars for local work.
 BANK_URL=http://localhost:3000/api/bank
 BANK_KEY=change-me
-# Optional: only these sites may use the game server.
-# ALLOWED_ORIGINS=your-app.vercel.app
+# Only these sites may use the game server.
+ALLOWED_ORIGINS=localhost:3000
 # Optional: hosts must type this before creating a game.
 # HOST_PASSCODE=

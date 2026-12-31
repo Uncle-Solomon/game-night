@@ -186,7 +186,10 @@ describe("host controls", () => {
     g.answer("kofi", g.question!.id, wrong(g), now);
     let t = play(g, now, (x) => x.s.phase === "reveal");
     expect(g.players.get("ada")!.score).toBe(1500);
+    g.host({ c: "showVar" }, t);
+    expect(g.s.varShown).toBe(true);
     expect(g.host({ c: "void" }, t)).toBeNull();
+    expect(g.s.varShown).toBe(false);
     expect(g.players.get("ada")!.score).toBe(0);
     expect(g.players.get("ada")!.streak).toBe(0);
     expect(g.players.get("ada")!.history).toHaveLength(0);

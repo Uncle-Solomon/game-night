@@ -183,8 +183,10 @@ function Lobby({ v, pin }: { v: TvView; pin: string }) {
   const [origin, setOrigin] = useState("");
   useEffect(() => setOrigin(window.location.origin), []);
   const n = v.players.length;
-  const [cols, face, text] = n <= 9 ? ["grid-cols-3", "size-23", "text-2xl"] : n <= 16 ? ["grid-cols-4", "size-18", "text-xl"] : n <= 35 ? ["grid-cols-7", "size-13", "text-sm"] : ["grid-cols-10", "size-10", "text-[0.7rem]"];
-  const recent = [...v.players].reverse().slice(0, 80);
+  const [cols, face, text] = n <= 9 ? ["grid-cols-3", "size-23", "text-2xl"] : n <= 16 ? ["grid-cols-4", "size-18", "text-xl"] : n <= 28 ? ["grid-cols-7", "size-16", "text-[1.05rem]"] : ["grid-cols-9", "size-12", "text-[0.92rem]"];
+  const crowded = n > 16;
+  // Newest first, so everyone sees themselves arrive.
+  const recent = [...v.players].reverse().slice(0, 54);
   return (
     <div className="flex h-full gap-22 pt-4 pb-16">
       <div className="flex w-[31rem] flex-none flex-col">
@@ -194,17 +196,17 @@ function Lobby({ v, pin }: { v: TvView; pin: string }) {
         <div className="mt-3 text-[1.6rem] font-medium text-muted">at {origin.replace(/^https?:\/\//, "")}</div>
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <h1 className="display text-[7.6rem] leading-[0.92]">Big Brain Owambe</h1>
+        <h1 className={`display ${crowded ? "text-[6rem]" : "text-[7.6rem] leading-[0.92]"}`}>Big Brain Owambe</h1>
         <p className="num mt-6 text-[2.1rem] font-medium tracking-tight text-muted">
-          {n === 0 ? "Get your phone out. First one in gets bragging rights." : `${n} ${n === 1 ? "player" : "players"} in. ${v.locked ? "The doors are closed." : "Room for more."}`}
+          {n === 0 ? "Get your phone out. First one in gets bragging rights." : `${n} ${n === 1 ? "player" : "players"} in. ${v.locked ? "The doors are closed." : "Room for more."}${n > 54 ? " Showing the latest 54." : ""}`}
         </p>
-        <ul className={`mt-auto grid ${cols} gap-x-4 gap-y-6`}>
+        <ul className={`mt-auto grid ${cols} ${crowded ? "gap-x-3 gap-y-3.5" : "gap-x-4 gap-y-6"}`}>
           <AnimatePresence>
             {recent.map((p) => (
-              <motion.li key={p.id} layout initial={{ scale: 0, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: "spring", bounce: 0.45 }} className="flex min-w-0 flex-col items-center gap-2.5 text-center">
+              <motion.li key={p.id} layout initial={{ scale: 0, rotate: -12 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }} transition={{ type: "spring", bounce: 0.45 }} className="flex min-w-0 flex-col items-center gap-1.5 text-center">
                 <span className="relative"><Avatar id={p.avatar} className={`${face} ${p.connected ? "" : "opacity-40"}`} />
                   {p.group != null && <span className="absolute right-0 bottom-0 size-[28%] rounded-full border-[0.2rem] border-ground" style={{ background: GROUP_COLORS[p.group] }} />}</span>
-                <span className={`${text} w-full truncate leading-tight font-semibold tracking-tight`}>{p.name}</span>
+                <span className={`${text} w-full leading-[1.12] font-semibold tracking-tight ${crowded ? "line-clamp-2 min-h-[2.2em]" : "truncate"}`}>{p.name}</span>
               </motion.li>
             ))}
           </AnimatePresence>
@@ -296,7 +298,8 @@ function Question({ v, room }: { v: TvView; room: R }) {
   const card = dark ? "bg-coal" : "bg-white";
   const kind = v.segment!.kind;
   const total = Math.max(q.counts?.reduce((a, b) => a + b, 0) ?? 0, 1);
-  const clues = q.clues?.filter((_, i) => i === 0 || done || (open && now - (q.openedAt ?? now) > (i * q.time * 1000) / 5));
+  // Later clues keep their place on screen before they appear, so nothing jumps.
+  const clueShown = (i: number) => i === 0 || done || (open && now - (q.openedAt ?? now) > (i * q.time * 1000) / 5);
   const size = q.media && q.type !== "flag" ? "text-5xl" : q.clues ? "text-5xl" : q.question.length > 150 ? "text-[2.9rem]" : q.question.length > 85 ? "text-[3.6rem]" : "text-[4.4rem]";
   return (
     <>
@@ -315,7 +318,7 @@ function Question({ v, room }: { v: TvView; room: R }) {
           <div className="min-w-0">
             {q.type === "emoji" && <motion.div initial={{ scale: 0.6 }} animate={{ scale: 1 }} transition={{ type: "spring", bounce: 0.5 }} className="mb-6 text-[9rem] leading-none">{q.media}</motion.div>}
             <h1 className={`title max-w-[84rem] leading-[1.12] text-balance ${size}`}>{q.question}</h1>
-            {clues && <ol className="mt-6 space-y-3 text-[2.6rem] leading-tight font-medium tracking-tight">{clues.map((c) => <motion.li key={c} initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }}>{c}</motion.li>)}</ol>}
+            {q.clues && <ol className="mt-6 space-y-3 text-[2.6rem] leading-tight font-medium tracking-tight">{q.clues.map((c, i) => <motion.li key={c} aria-hidden={!clueShown(i)} initial={false} animate={clueShown(i) ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}>{c}</motion.li>)}</ol>}
           </div>
         </div>
         {done && (
@@ -467,9 +470,10 @@ function Podium({ v, room }: { v: TvView; room: R }) {
   useEffect(() => { if (stage === 1 || stage === 2) sound.play("fanfare"); if (stage === 3) { sound.play("champion"); celebrate(); } }, [stage]);
   useEffect(() => { if (drum && stage < 3) sound.play("drumroll"); /* once */ // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [drum]);
+  useEffect(() => () => { confetti.reset(); }, []);
   const steps = [{ p: second, at: 2, h: "h-[17rem]", n: 2, bg: "bg-coal text-white" }, { p: first, at: 3, h: "h-[25rem]", n: 1, bg: "bg-gold text-ink" }, { p: third, at: 1, h: "h-[11rem]", n: 3, bg: "bg-coal text-white" }];
   return (
-    <div className="flex h-full flex-col">
+    <div data-podium className="flex h-full flex-col">
       <h1 className="display text-center text-[5.5rem]">{stage < 3 ? (drum ? "And the champion is" : "The podium") : `${first?.name ?? ""} wins it`}</h1>
       <div className="mt-auto flex items-end justify-center gap-6">
         {steps.map(({ p, at, h, n, bg }) => (
@@ -494,11 +498,12 @@ function celebrate() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const colors = ["#0b7a4b", "#f7b500", "#c2185b", "#3730c8", "#ffffff"];
   const end = Date.now() + 6000;
+  const stage = document.querySelector("[data-podium]");
   void confetti({ particleCount: 180, spread: 110, origin: { y: 0.6 }, colors, scalar: 1.4 });
   const rain = () => {
     void confetti({ particleCount: 5, angle: 60, spread: 60, origin: { x: 0, y: 0.7 }, colors, scalar: 1.3 });
     void confetti({ particleCount: 5, angle: 120, spread: 60, origin: { x: 1, y: 0.7 }, colors, scalar: 1.3 });
-    if (Date.now() < end) requestAnimationFrame(rain);
+    if (Date.now() < end && stage?.isConnected) requestAnimationFrame(rain);
   };
   rain();
 }

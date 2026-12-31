@@ -11,7 +11,10 @@
   },
   "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom", "CreateLimiter"] }],
   "observability": { "enabled": true },
-  // BANK_URL, BANK_KEY and the optional ALLOWED_ORIGINS and HOST_PASSCODE are set as
-  // variables and secrets. For local work they come from server/.dev.vars
-  "vars": {}
+  // Secrets are set separately: BANK_KEY (required) and HOST_PASSCODE (optional).
+  // For local work, server/.dev.vars replaces these values.
+  "vars": {
+    "BANK_URL": "https://big-brain-owambe.vercel.app/api/bank",
+    "ALLOWED_ORIGINS": "big-brain-owambe.vercel.app"
+  }
 }
