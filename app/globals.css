@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-ground: #f5f5f7;
+  --color-ink: #111114;
+  --color-muted: #66666b;
+  --color-line: #e3e3e8;
+  --color-palm: #0b7a4b;
+  --color-palm-deep: #075c38;
+  --color-gold: #f7b500;
+  --color-zobo: #c2185b;
+  --color-zobo-deep: #8f0f42;
+  --color-adire: #3730c8;
+  --color-night: #0b0b0d;
+  --color-coal: #1c1c20;
+  --color-mist: #a1a1a8;
+}
+
+@layer base {
+  html { background: var(--color-ground); color: var(--color-ink); -webkit-text-size-adjust: 100%; }
+  body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overscroll-behavior: none; }
+  button, [role="switch"], select, input[type="range"], input[type="checkbox"] { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :focus-visible { outline: 3px solid var(--color-adire); outline-offset: 2px; }
+  /* The TV is laid out for 1600 × 900 and scales as one piece to any screen. */
+  html:has(.tv) { font-size: min(1vw, 1.7778vh); overflow: hidden; }
+}
+
+@layer components {
+  .display { font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+  .title { font-weight: 600; letter-spacing: -0.03em; }
+  .num { font-variant-numeric: tabular-nums; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

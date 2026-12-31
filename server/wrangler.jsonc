@@ -1,0 +1,17 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "big-brain-owambe-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "GameRoom" },
+      { "name": "LIMITER", "class_name": "CreateLimiter" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GameRoom", "CreateLimiter"] }],
+  "observability": { "enabled": true },
+  // BANK_URL, BANK_KEY and the optional ALLOWED_ORIGINS and HOST_PASSCODE are set as
+  // variables and secrets. For local work they come from server/.dev.vars
+  "vars": {}
+}

@@ -1,0 +1,12 @@
+node_modules
+.next
+.wrangler
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+.env
+.env.local
+.dev.vars
+server/.dev.vars
+test-results
+.DS_Store

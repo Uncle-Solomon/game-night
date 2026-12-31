@@ -1,0 +1,46 @@
+{
+  "name": "big-brain-owambe",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A live party quiz show. The TV is the stage, phones are the buzzers.",
+  "scripts": {
+    "dev": "npm-run-all --parallel dev:web dev:server",
+    "dev:web": "next dev -p 3000",
+    "dev:server": "wrangler dev -c server/wrangler.jsonc --port 8787",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p server/tsconfig.json",
+    "test": "vitest run",
+    "questions:check": "node scripts/check-questions.mjs",
+    "test:load": "node scripts/load-test.mjs",
+    "check:leak": "node scripts/check-leak.mjs",
+    "deploy:server": "wrangler deploy -c server/wrangler.jsonc"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "canvas-confetti": "^1.9.4",
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
+    "next": "^16.5.3",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261229.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/canvas-confetti": "^1.9.0",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "flag-icons": "^7.10.0",
+    "npm-run-all2": "^9.1.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "5.9",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0",
+    "ws": "^8.23.4"
+  }
+}
