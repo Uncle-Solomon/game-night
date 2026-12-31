@@ -183,7 +183,7 @@ function Screens({ pin, hostKey }: { pin: string; hostKey: string }) {
   return (
     <div className={`${card} space-y-3`}>
       <a href={`/tv/${pin}`} target="_blank" className="flex items-center gap-3 font-semibold text-adire"><MonitorPlay className="size-5" aria-hidden /> Open the TV screen <ExternalLink className="size-4" aria-hidden /></a>
-      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-3 font-semibold text-adire"><Smartphone className="size-5" aria-hidden /> Use your phone as the remote</button>
+      <button onClick={() => setOpen(!open)} aria-expanded={open} className="flex items-center gap-3 text-left font-semibold text-adire"><Smartphone className="size-5 flex-none" aria-hidden /> Use your phone as the remote</button>
       {open && origin && (
         <div className="flex items-center gap-4"><QR text={`${origin}/host/${pin}#key=${hostKey}`} className="size-32 flex-none" /><p className="text-sm leading-snug text-muted">Scan this with your own phone. Anyone who scans it can run the game, so don't show it on the TV.</p></div>
       )}
