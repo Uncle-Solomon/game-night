@@ -12,7 +12,7 @@
 1. On the laptop, go to `/host` and press **Create a new game**.
 2. Press **Open the TV screen**, move that window to the TV, and press **Open the show**. This turns on sound and fills the screen.
 3. Back on the host page, press **Use your phone as the remote** and scan the code with your own phone. Don't let that code appear on the TV: anyone who scans it can run the game.
-4. Set the number of questions under **Settings**. Twelve per round is about 45 minutes. Six is about 20.
+4. Set the number of questions under **Settings**. Twelve per round takes about 25 minutes without stopping, or 40 to 45 with talking and arguments. Six is about half that.
 5. Look through **Questions**. Swap or edit anything you don't like.
 6. If you practised with simulated players, press **Remove all**.
 
